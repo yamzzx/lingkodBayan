@@ -6,8 +6,10 @@ import {
   LayoutDashboard,
   LocateFixed,
   LogOut,
+  Menu,
   PackageCheck,
   UsersRound,
+  X,
 } from 'lucide-react'
 import type {
   AdminDashboardData,
@@ -68,11 +70,13 @@ export function AdminDashboard({
   onContributionStatusChange,
 }: AdminDashboardProps) {
   const [activeSection, setActiveSection] = useState<SectionId>('overview')
+  const [mobileNavOpen, setMobileNavOpen] = useState(false)
+  const activeLabel = sections.find((item) => item.id === activeSection)?.label ?? 'Overview'
 
   return (
-    <section id="admin-dashboard" className="bg-slate-50 px-5 py-10 text-slate-900 sm:py-12 lg:px-8">
+    <section id="admin-dashboard" className="bg-slate-50 px-3 py-6 text-slate-900 sm:px-5 sm:py-10 lg:px-8 lg:py-12">
       <div className="mx-auto max-w-7xl">
-        <header className="flex flex-col justify-between gap-5 rounded-3xl border border-slate-200 bg-white p-5 shadow-sm sm:flex-row sm:items-end sm:p-7">
+        <header className="flex flex-col justify-between gap-4 rounded-3xl border border-slate-200 bg-white p-4 shadow-sm sm:flex-row sm:items-end sm:gap-5 sm:p-7">
           <div>
             <p className="text-xs font-bold uppercase tracking-[.16em] text-slate-500">
               Administrator workspace
@@ -84,18 +88,95 @@ export function AdminDashboard({
           </div>
           <button
             onClick={onCreateActivity}
-            className="w-fit rounded-xl bg-sun px-4 py-3 font-extrabold text-[#102847] shadow-sm"
+            className="min-h-11 w-full rounded-xl bg-sun px-4 py-3 font-extrabold text-[#102847] shadow-sm sm:w-fit"
           >
             + Create activity
           </button>
         </header>
 
-        <div className="mt-8 grid gap-4 xl:grid-cols-[220px_minmax(0,1fr)] xl:gap-6">
+        <div className="mt-5 grid min-w-0 gap-4 xl:mt-8 xl:grid-cols-[240px_minmax(0,1fr)] xl:gap-6">
+          <div className="sticky top-[5.25rem] z-20 flex items-center justify-between gap-3 rounded-2xl bg-[#102847] p-2 text-white shadow-lg xl:hidden">
+            <button
+              type="button"
+              onClick={() => setMobileNavOpen(true)}
+              aria-haspopup="dialog"
+              aria-expanded={mobileNavOpen}
+              className="flex min-h-11 min-w-0 flex-1 items-center gap-3 rounded-xl px-3 text-left font-bold hover:bg-white/10"
+            >
+              <Menu size={20} aria-hidden="true" />
+              <span className="truncate">{activeLabel}</span>
+            </button>
+            <span className="px-2 text-xs font-semibold text-white/70">Admin menu</span>
+          </div>
+
+          {mobileNavOpen && (
+            <div className="fixed inset-0 z-[60] xl:hidden" role="presentation">
+              <button
+                type="button"
+                aria-label="Close admin menu"
+                className="absolute inset-0 h-full w-full bg-slate-950/50 backdrop-blur-sm"
+                onClick={() => setMobileNavOpen(false)}
+              />
+              <aside
+                role="dialog"
+                aria-modal="true"
+                aria-label="Admin dashboard sections"
+                className="mobile-drawer absolute inset-y-0 left-0 flex w-[min(20rem,88vw)] flex-col bg-[#102847] p-4 pb-[max(1rem,env(safe-area-inset-bottom))] pt-[max(1rem,env(safe-area-inset-top))] text-white shadow-2xl"
+              >
+                <div className="mb-5 flex items-center justify-between gap-3 border-b border-white/15 pb-4">
+                  <div className="min-w-0">
+                    <p className="text-xs font-bold uppercase tracking-[.14em] text-white/60">Administrator</p>
+                    <p className="mt-1 truncate text-lg font-extrabold">Community dashboard</p>
+                  </div>
+                  <button
+                    type="button"
+                    aria-label="Close admin menu"
+                    onClick={() => setMobileNavOpen(false)}
+                    className="grid h-11 w-11 shrink-0 place-items-center rounded-xl hover:bg-white/10"
+                  >
+                    <X size={21} />
+                  </button>
+                </div>
+                <nav className="grid gap-2" aria-label="Admin dashboard sections">
+                  {sections.map(({ id, label, icon: Icon }) => {
+                    const active = activeSection === id
+                    return (
+                      <button
+                        key={id}
+                        type="button"
+                        aria-current={active ? 'page' : undefined}
+                        onClick={() => {
+                          setActiveSection(id)
+                          setMobileNavOpen(false)
+                        }}
+                        className={`flex min-h-12 items-center gap-3 rounded-xl px-3 text-left text-sm font-bold ${active ? 'bg-[#F5B33D] text-[#102847]' : 'text-white/90 hover:bg-white/10'}`}
+                      >
+                        <Icon size={19} aria-hidden="true" />
+                        {label}
+                      </button>
+                    )
+                  })}
+                </nav>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setMobileNavOpen(false)
+                    onSignOut()
+                  }}
+                  className="mt-auto flex min-h-12 items-center gap-3 rounded-xl border-t border-white/15 px-3 pt-3 text-left text-sm font-bold text-white/90 hover:bg-white/10"
+                >
+                  <LogOut size={19} aria-hidden="true" />
+                  Sign out
+                </button>
+              </aside>
+            </div>
+          )}
+
           <aside
-            className="sticky top-[5.25rem] z-20 -mx-5 bg-[#102847] px-5 py-2 shadow-lg shadow-slate-900/10 sm:-mx-8 sm:px-8 lg:-mx-8 lg:px-8 xl:top-28 xl:mx-0 xl:self-start xl:rounded-2xl xl:border xl:border-white/10 xl:p-3"
+            className="hidden xl:sticky xl:top-28 xl:block xl:self-start xl:rounded-2xl xl:border xl:border-white/10 xl:bg-[#102847] xl:p-3 xl:text-white xl:shadow-lg"
             aria-label="Admin dashboard sections"
           >
-            <nav className="flex gap-2 overflow-x-auto pb-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden xl:grid xl:overflow-visible xl:pb-0">
+            <nav className="grid gap-2">
               {sections.map(({ id, label, icon: Icon }) => {
                 const active = activeSection === id
                 return (
@@ -104,7 +185,7 @@ export function AdminDashboard({
                     type="button"
                     aria-current={active ? 'page' : undefined}
                     onClick={() => setActiveSection(id)}
-                    className={`flex min-h-11 shrink-0 items-center gap-2.5 rounded-xl px-3.5 text-sm font-bold transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#F5B33D] xl:w-full xl:px-3 ${active ? 'bg-[#F5B33D] text-[#102847] shadow-sm' : 'text-white/80 hover:bg-white/10 hover:text-white'}`}
+                    className={`flex min-h-11 items-center gap-2.5 rounded-xl px-3 text-left text-sm font-bold transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#F5B33D] ${active ? 'bg-[#F5B33D] text-[#102847] shadow-sm' : 'text-white/80 hover:bg-white/10 hover:text-white'}`}
                   >
                     <Icon size={17} strokeWidth={2.2} aria-hidden="true" />
                     <span>{label}</span>
@@ -114,7 +195,7 @@ export function AdminDashboard({
               <button
                 type="button"
                 onClick={onSignOut}
-                className="flex min-h-11 shrink-0 items-center gap-2.5 rounded-xl px-3.5 text-sm font-bold text-white/80 transition-colors hover:bg-white/10 hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#F5B33D] xl:mt-2 xl:w-full xl:rounded-t-none xl:border-t xl:border-white/15 xl:px-3 xl:pt-3"
+                className="mt-2 flex min-h-11 items-center gap-2.5 rounded-xl border-t border-white/15 px-3 pt-3 text-left text-sm font-bold text-white/80 transition-colors hover:bg-white/10 hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#F5B33D]"
               >
                 <LogOut size={17} strokeWidth={2.2} aria-hidden="true" />
                 <span>Sign out</span>

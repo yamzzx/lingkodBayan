@@ -102,7 +102,7 @@ export function Reports({ data }: { data: AdminDashboardData }) {
   ].map(({ label, timestamps }) => ({ label, result: forecastNextWeek(timestamps) }))
 
   return (
-    <section className="rounded-3xl border border-slate-200 bg-white p-5 text-slate-700 shadow-sm sm:p-6">
+    <section className="rounded-3xl border border-slate-200 bg-white p-4 text-slate-700 shadow-sm sm:p-6">
       <header className="flex flex-col justify-between gap-4 sm:flex-row sm:items-start">
         <div>
           <p className="text-xs font-bold uppercase tracking-[.14em] text-slate-500">Community analytics</p>

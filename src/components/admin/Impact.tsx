@@ -24,7 +24,7 @@ export function Impact({
   ]
 
   return (
-    <section className="rounded-3xl border border-slate-200 bg-white p-5 text-slate-700 shadow-sm sm:p-6">
+    <section className="rounded-3xl border border-slate-200 bg-white p-4 text-slate-700 shadow-sm sm:p-6">
       <header className="mb-5">
         <p className="text-xs font-bold uppercase tracking-[.14em] text-slate-500">Community contributions</p>
         <h2 className="mt-1 text-2xl font-extrabold text-slate-900">Impact</h2>
@@ -55,14 +55,14 @@ export function Impact({
                 </p>
               )}
             </div>
-            <label className="text-xs font-bold text-slate-600">
+            <label className="w-full text-xs font-bold text-slate-600 sm:w-auto">
               Status
               <select
                 value={contribution.status}
                 onChange={(event) =>
                   onStatusChange(contribution.id, event.target.value as ContributionStatus)
                 }
-                className="mt-1 block min-h-10 rounded-lg border border-slate-300 bg-white px-3 text-sm font-medium"
+                className="mt-1 block min-h-11 w-full rounded-lg border border-slate-300 bg-white px-3 text-sm font-medium sm:w-auto"
               >
                 {statuses.map((status) => (
                   <option key={status}>{status}</option>

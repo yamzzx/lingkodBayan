@@ -15,7 +15,7 @@ export function Activities({
   onScheduleSaved: () => void
 }) {
   return (
-    <section className="rounded-3xl border border-slate-200 bg-white p-5 text-slate-700 shadow-sm sm:p-6">
+    <section className="rounded-3xl border border-slate-200 bg-white p-4 text-slate-700 shadow-sm sm:p-6">
       <header className="mb-5">
         <p className="text-xs font-bold uppercase tracking-[.14em] text-slate-500">Community programs</p>
         <h2 className="mt-1 text-2xl font-extrabold text-slate-900">Activities</h2>
@@ -31,7 +31,7 @@ export function Activities({
                 <p className="text-xs font-bold uppercase tracking-wide text-slate-500">
                   {activity.organization_name}
                 </p>
-                <h3 className="mt-1 text-lg font-bold text-slate-900">{activity.title}</h3>
+                <h3 className="mt-1 break-words text-lg font-bold text-slate-900">{activity.title}</h3>
                 <p className="mt-1 text-sm text-slate-600">
                   {activity.schedule} · {activity.location}
                 </p>
@@ -44,18 +44,18 @@ export function Activities({
                 </p>
                 <ActivityScheduleEditor activity={activity} onSaved={onScheduleSaved} />
               </div>
-              <div className="flex flex-wrap gap-2">
+              <div className="grid w-full grid-cols-2 gap-2 sm:flex sm:w-auto sm:flex-wrap">
                 {activity.review_status === 'Pending' && (
                   <>
                     <button
                       onClick={() => onAccept(activity.id)}
-                      className="rounded-lg bg-[#102847] px-3 py-2 text-xs font-bold text-white"
+                      className="min-h-11 rounded-lg bg-[#102847] px-3 py-2 text-xs font-bold text-white"
                     >
                       Accept
                     </button>
                     <button
                       onClick={() => onReject(activity.id)}
-                      className="rounded-lg border border-slate-300 bg-white px-3 py-2 text-xs font-bold text-slate-700"
+                      className="min-h-11 rounded-lg border border-slate-300 bg-white px-3 py-2 text-xs font-bold text-slate-700"
                     >
                       Reject
                     </button>
@@ -63,7 +63,7 @@ export function Activities({
                 )}
                 <button
                   onClick={() => onToggle(activity)}
-                  className="rounded-lg border border-slate-300 bg-white px-3 py-2 text-xs font-bold text-slate-700"
+                  className="min-h-11 rounded-lg border border-slate-300 bg-white px-3 py-2 text-xs font-bold text-slate-700"
                 >
                   {activity.is_active === false ? 'Reopen' : 'Close activity'}
                 </button>

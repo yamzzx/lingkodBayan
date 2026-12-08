@@ -142,16 +142,16 @@ export function Overview({ data }: { data: AdminDashboardData }) {
 
   return (
     <div className="space-y-6">
-      <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
+      <div className="grid grid-cols-2 gap-2 sm:gap-3 xl:grid-cols-4">
         {stats.map(([label, value]) => (
-          <div key={label} className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
-            <p className="text-sm font-semibold text-slate-500">{label}</p>
-            <p className="mt-2 text-3xl font-extrabold tracking-tight text-[#102847]">{value}</p>
+          <div key={label} className="min-w-0 rounded-2xl border border-slate-200 bg-white p-3 shadow-sm sm:p-5">
+            <p className="break-words text-xs font-semibold text-slate-500 sm:text-sm">{label}</p>
+            <p className="mt-2 text-2xl font-extrabold tracking-tight text-[#102847] sm:text-3xl">{value}</p>
           </div>
         ))}
       </div>
       <div className="space-y-5">
-        <section className="rounded-3xl border border-slate-200 bg-white p-5 text-slate-700 shadow-sm sm:p-6">
+        <section className="rounded-3xl border border-slate-200 bg-white p-4 text-slate-700 shadow-sm sm:p-6">
           <p className="text-xs font-bold uppercase tracking-[.14em] text-slate-500">Cause distribution</p>
           <h3 className="mt-1 text-xl font-extrabold text-slate-900">Activities by cause</h3>
           <p className="mt-1 text-sm text-slate-500">
