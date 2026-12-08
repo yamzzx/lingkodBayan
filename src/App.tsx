@@ -833,13 +833,13 @@ function ActivityCard({
         <p className="text-xs font-extrabold uppercase tracking-[.12em] text-[#102847]">
           {activity.needed || activity.category}
         </p>
-        <h3 className="mt-3 min-h-14 text-xl font-extrabold leading-tight text-[#102847]">
+        <h3 className="mt-3 min-h-14 break-words text-xl font-extrabold leading-tight text-[#102847]">
           {activity.title}
         </h3>
         {activity.organizer_contact && (
           <p className="mt-1 text-xs text-slate-600">Contact: {activity.organizer_contact}</p>
         )}
-        <p className="mt-5 flex items-center gap-2 text-sm text-slate-600">
+        <p className="mt-5 flex min-w-0 items-center gap-2 break-words text-sm text-slate-600">
           <MapPin size={16} className="shrink-0 text-[#102847]" />
           {activity.location}
         </p>
@@ -1502,7 +1502,7 @@ function App() {
       <main id="top">
         {!isAdmin && !showMyDashboard && (
           <section
-            className="relative mx-auto mt-3 min-h-[620px] max-w-[1560px] overflow-hidden rounded-[1.5rem] bg-cover bg-[center_42%] px-5 py-12 shadow-sm sm:px-8 sm:py-16 lg:px-12 lg:py-20"
+            className="relative mx-auto mt-3 min-h-[540px] max-w-[1560px] overflow-hidden rounded-[1.5rem] bg-cover bg-[center_42%] px-4 py-10 shadow-sm sm:min-h-[620px] sm:px-8 sm:py-16 lg:px-12 lg:py-20"
             style={{ backgroundImage: "url('/landingpage.png')" }}
           >
             <div
@@ -1514,7 +1514,7 @@ function App() {
                 <p className="inline-flex items-center gap-2 border-l-4 border-[#f5b33d] px-3 py-1.5 text-xs font-bold uppercase tracking-[.14em] text-white">
                   Neighbors helping neighbors
                 </p>
-                <h1 className="mt-5 max-w-4xl text-4xl font-extrabold leading-[1.08] tracking-tight text-white sm:text-5xl lg:text-6xl">
+                <h1 className="mt-5 max-w-4xl break-words text-3xl font-extrabold leading-[1.08] tracking-tight text-white min-[375px]:text-4xl sm:text-5xl lg:text-6xl">
                   When our community needs help, <span className="text-[#f5b33d]">we show up.</span>
                 </h1>
                 <p className="mt-5 max-w-2xl text-lg leading-relaxed text-white/90">
@@ -1526,7 +1526,7 @@ function App() {
                     onClick={() =>
                       document.getElementById('activities')?.scrollIntoView({ behavior: 'smooth' })
                     }
-                    className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#102847] px-5 py-3.5 font-bold text-white shadow-lg shadow-slate-900/10 transition hover:bg-[#102847]"
+                    className="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl bg-[#102847] px-5 py-3.5 font-bold text-white shadow-lg shadow-slate-900/10 transition hover:bg-[#102847]"
                   >
                     Find a way to help <ArrowRight size={18} />
                   </button>
@@ -1534,7 +1534,7 @@ function App() {
                     onClick={() =>
                       document.getElementById('coordination')?.scrollIntoView({ behavior: 'smooth' })
                     }
-                    className="rounded-xl border border-[#102847] bg-white px-5 py-3.5 font-bold text-[#102847] transition hover:bg-[#ffffff]"
+                    className="min-h-11 rounded-xl border border-[#102847] bg-white px-5 py-3.5 font-bold text-[#102847] transition hover:bg-[#ffffff]"
                   >
                     Coordinate community help
                   </button>
@@ -1969,7 +1969,7 @@ function App() {
                 <button
                   key={category}
                   onClick={() => setActiveCategory(category)}
-                  className={`whitespace-nowrap rounded-full border border-slate-200 px-4 py-2 text-sm font-bold transition ${activeCategory === category ? 'bg-[#102847] text-white' : 'bg-white text-slate-600 hover:bg-[#F5B33D]'}`}
+                  className={`min-h-11 whitespace-nowrap rounded-full border border-slate-200 px-4 py-2 text-sm font-bold transition ${activeCategory === category ? 'bg-[#102847] text-white' : 'bg-white text-slate-600 hover:bg-[#F5B33D]'}`}
                 >
                   {category}
                 </button>
