@@ -1,0 +1,4 @@
+-- LingkodBayan's complete schema is managed by the ordered migrations in
+-- supabase/migrations. Apply every migration in filename order in the Supabase
+-- SQL Editor. This file is retained as a pointer for older project setups;
+-- it intentionally contains no duplicate or partial schema definitions.
