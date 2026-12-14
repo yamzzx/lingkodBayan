@@ -55,7 +55,7 @@ import {
 import { ModalShell } from './components/ModalShell'
 import { FormField, SelectField } from './components/FormFields'
 import { ActivityScheduleEditor } from './components/ActivityScheduleEditor'
-import { AdminDashboard } from './components/admin/AdminDashboard'
+import { AdminDashboard } from './features/admin'
 
 type AuthMode = 'admin'
 type FeatureMode = 'activity' | 'volunteer' | 'supply' | 'request' | 'match'

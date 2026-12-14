@@ -1,4 +1,4 @@
-import { ActivityScheduleEditor } from '../ActivityScheduleEditor'
+import { ActivityScheduleEditor } from '../../components/ActivityScheduleEditor'
 import type { AdminDashboardData, CommunityActivity } from '../../lib/supabase'
 
 export function Activities({
